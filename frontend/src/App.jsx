@@ -1,6 +1,8 @@
 
 import { useState, useEffect } from "react";
 
+const API_BASE_URL = "https://instasave-backend-zw6k.onrender.com";
+
 function App() {
   const [url, setUrl] = useState("");
   const [result, setResult] = useState(null);
@@ -24,7 +26,7 @@ function App() {
     };
   }, [embedHtml]);
 
-  // Release the temporary video URL when it is replaced or the component unmounts
+  // Release temporary video URL when replaced or component unmounts
   useEffect(() => {
     return () => {
       if (videoPreviewUrl) {
@@ -50,7 +52,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/view-reel",
+        `${API_BASE_URL}/api/view-reel`,
         {
           method: "POST",
           headers: {
@@ -102,7 +104,7 @@ function App() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/api/download",
+        `${API_BASE_URL}/api/download`,
         {
           method: "POST",
           headers: {
